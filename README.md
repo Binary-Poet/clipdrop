@@ -2,6 +2,8 @@
 
 手机优先的 TikTok 视频解析与下载 PWA。粘贴公开视频链接 → 解析 → 下载平台当前可提供的最高画质版本。免安装、免注册、可添加到手机主屏幕。
 
+**线上地址：<https://clipdrop-ew4t.onrender.com>**（Render 免费层，15 分钟无请求会休眠，冷启动约 30–60 秒）
+
 - 前端：React + TypeScript + Vite + Tailwind CSS + Lucide，手写 Service Worker
 - 后端：Python 3.12 + FastAPI + Pydantic + yt-dlp + FFmpeg
 - 部署：单镜像同源（前端构建产物由后端托管），Docker + Render

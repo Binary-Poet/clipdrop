@@ -88,15 +88,40 @@
 
 | 项目 | 状态 | 原因 |
 |---|---|---|
-| Docker 多阶段构建、容器启动 | **未执行** | Docker Desktop 守护进程在本会话无法启动（`docker desktop start` 成功但引擎始终未就绪，后端日志停在 WSL 引导）。需你启动 Docker Desktop 后执行：`docker build -t clipdrop:local -f backend/Dockerfile .` |
-| 容器内 ffprobe 实测分辨率/编码 | **未执行** | 同上；宿主机无 ffprobe，因此"下载后实测值"链路未在真实环境跑通 |
-| 音视频分离的 FFmpeg 无损合并 | **未执行** | 宿主机无 ffmpeg；仅单元测试覆盖命令构造（`-c copy`）与回退逻辑，未做真实合并 |
+| Docker 多阶段构建 | **已验证（远程）** | Render 使用 `backend/Dockerfile` 远程构建成功，详见第 9 节；本机 Docker 守护进程仍不可用，未在本机构建 |
+| 容器内 ffprobe 实测分辨率/编码 | **已验证（远程）** | 公网服务返回 `file.width=1080, height=1920, vcodec=hevc, acodec=aac`，即下载后 ffprobe 实测值 |
+| 音视频分离的 FFmpeg 无损合并 | **未执行** | 测试样本为 progressive 单流（`needs_merge:false`）；合并路径仅由单元测试覆盖命令构造与回退逻辑 |
 | 真实 iPhone Safari / Android Chrome 真机 | **未执行** | 需真机；添加到主屏幕、独立窗口、iOS 下载行为均未验证 |
 | 离线运行时提示 | **部分验证** | 已验证 SW 接管与缓存内容；未在断网状态下触发离线提示 |
 | 短链（`vm`/`vt`/`/t/`）真实跳转 | **未执行** | 解析器由单元测试（假 transport）覆盖；未使用真实短链样本 |
-| 公网部署与 HTTPS | **未执行** | 需要你的 GitHub 与 Render 授权；**ClipDrop 目前没有线上地址** |
+| 公网部署与 HTTPS | **已完成** | <https://clipdrop-ew4t.onrender.com>，详见第 9 节 |
 | 360px 真机视口 | **部分验证** | 仅 iframe 模拟；真实移动视口未验证 |
 | 多实例限流一致性 | **不适用** | 限流与任务状态为单进程内存实现，多实例部署需迁移到 Redis 或平台级 WAF |
+
+## 9. 公网部署验收（Render 免费层，新加坡）
+
+- 地址：<https://clipdrop-ew4t.onrender.com>
+- 服务 ID：`srv-dc9am9l9el5s73b5l43g`；计划 `free`；区域 `singapore`；健康检查 `/api/v1/health`
+- 部署状态：`build_in_progress` → `update_in_progress` → **`live`**
+- 运行时环境变量：`TRUSTED_PROXY_HOPS=1`（Render 代理会设置 `X-Forwarded-For`），其余与 `.env.example` 一致
+
+| 检查 | 结果 |
+|---|---|
+| `GET /api/v1/health` | 200 `{"status":"ok","version":"1.0.0"}`，耗时 1.27s |
+| 首页 | 200，2379 B |
+| `POST /videos/inspect`（真实公开视频） | 200，1080×1920、mp4、h265+aac、`watermark_status:unknown`，耗时 1.98s |
+| 机房 IP 是否被 TikTok 限制 | **未被限制**，解析正常（此前预判的风险未发生） |
+| `POST /downloads` → 轮询 | `queued` → `completed`，`progress:100` |
+| `GET …/file` | 200，`video/mp4`，`attachment; filename="clipdrop-7714103616696667423-1920p.mp4"` |
+| 字节完整性 | 7,911,773 B，与 `Content-Length` 及 `file.size_bytes` 完全一致；魔数 `ftypisom` |
+| 下载后 ffprobe 实测 | `width:1080, height:1920, vcodec:hevc, acodec:aac`（容器内 ffprobe 生效） |
+| 传输完成后 | 任务 `expired`，文件已清理 |
+| 恶意 URL（4 例） | 全部 400，错误码正确，无内部细节泄露 |
+| 限流 | 连续 10 次：前 8 次通过，第 9/10 次 **429**，与 `RATE_LIMIT_PER_MINUTE=8` 一致 |
+| 伪造 `X-Forwarded-For` | 3 次全部 **429**，无法绕过限流（`TRUSTED_PROXY_HOPS=1` 在 Render 单层代理下行为正确） |
+| PWA 资源（HTTPS） | `manifest.webmanifest` 200、`sw.js` 200、3 个图标 200、隐私/条款页 200 |
+
+**免费层已知限制**：15 分钟无请求休眠，冷启动约 30–60 秒；512MB 内存 / 弱 CPU，需要 FFmpeg 合并的较大视频可能超时；每月 750 小时额度。
 
 ## 7. 验证过程中发现并已修复的缺陷
 

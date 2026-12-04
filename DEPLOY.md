@@ -1,6 +1,8 @@
 # 部署说明（GitHub + Docker + Render）
 
-> 本文档只描述步骤。**ClipDrop 尚未部署到任何公网环境**，上线需要你完成 GitHub 推送与 Render 授权。
+**当前状态：已部署上线** —— <https://clipdrop-ew4t.onrender.com>（Render 免费层，新加坡区域，服务 ID `srv-dc9am9l9el5s73b5l43g`）。验收结果见 [TEST_REPORT.md](TEST_REPORT.md) 第 9 节。
+
+本文档同时说明如何从零复现部署、如何调整配置，以及何时需要额外授权。
 
 ## 1. 前置条件
 

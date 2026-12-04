@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime temp files (never commit downloaded media)
+backend/.tmp/
+.tmp/
+
+# Node
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Local env / secrets
+.env
+.env.local
+
+# Tooling scratch
+.screenshots/
+downloads/
+.trae/

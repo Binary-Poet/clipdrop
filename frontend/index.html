@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101014" />
+    <meta name="description" content="粘贴 TikTok 视频链接，获取可用的最高画质版本。" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ClipDrop" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>ClipDrop · 保存你喜欢的 TikTok 视频</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div
+        style="
+          margin: 0 auto;
+          max-width: 32rem;
+          padding: 2.5rem 1.25rem;
+          background: #101014;
+          color: #f7f7fa;
+          font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+          line-height: 1.7;
+        "
+      >
+        <h1 style="margin: 0 0 0.75rem; font-size: 1.25rem">ClipDrop 需要启用 JavaScript</h1>
+        <p style="margin: 0; color: #92929e">
+          解析与下载视频的功能依赖 JavaScript 运行。请在浏览器设置中启用 JavaScript 后刷新本页。
+        </p>
+        <p style="margin: 1rem 0 0; color: #92929e">
+          你仍然可以直接阅读
+          <a href="/privacy.html" style="color: #b9f36b">隐私政策</a>
+          与
+          <a href="/terms.html" style="color: #b9f36b">使用条款</a>
+          。
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: clipdrop
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_VERSION
+        value: 1.0.0
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "8"
+      - key: MAX_CONCURRENT_DOWNLOADS
+        value: "2"
+      - key: DOWNLOAD_TIMEOUT_SECONDS
+        value: "180"
+      - key: MAX_FILE_SIZE_MB
+        value: "300"
+      - key: MAX_DURATION_SECONDS
+        value: "600"
+      - key: TASK_TTL_SECONDS
+        value: "1800"
+      - key: INSPECT_TTL_SECONDS
+        value: "600"
+      - key: INSPECT_CACHE_SIZE
+        value: "512"
+      - key: QUEUE_MAXSIZE
+        value: "32"
+      - key: WORKER_COUNT
+        value: "4"
+      - key: TEMP_DISK_BUDGET_MB
+        value: "2048"
+      - key: TMP_ROOT
+        value: /tmp/clipdrop
+      - key: STATIC_DIR
+        value: /app/static
+      # Render 的边缘代理会覆写 X-Forwarded-For；确认后再把该值改为 1
+      - key: TRUSTED_PROXY_HOPS
+        value: "0"
+      - key: MEDIA_HOST_ALLOWLIST
+        value: "*.tiktok.com,tiktokcdn*.com,byteoversea.com,ibytedtos.com,muscdn.com,akamaized.net"
+      - key: YTDLP_SOCKET_TIMEOUT
+        value: "30"
+      - key: YTDLP_RETRIES
+        value: "2"

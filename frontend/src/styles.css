@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    background-color: #101014;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #101014;
+    color: #f7f7fa;
+    font-family:
+      'DM Sans',
+      'Noto Sans SC',
+      system-ui,
+      -apple-system,
+      'Segoe UI',
+      Roboto,
+      'Helvetica Neue',
+      Arial,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(185, 243, 107, 0.25);
+  }
+}
+
+@layer components {
+  .safe-x {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .safe-bottom {
+    padding-bottom: max(2.5rem, env(safe-area-inset-bottom));
+  }
+}

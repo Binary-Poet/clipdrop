@@ -1,0 +1,34 @@
+# Docker build context is the repository root (see backend/Dockerfile).
+# Keep the context small and never ship local artefacts into the image.
+
+# VCS / tooling
+.git
+.gitignore
+.trae
+.screenshots
+
+# Python
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+backend/.tmp
+backend/tests
+
+# Node (the image installs dependencies itself)
+frontend/node_modules
+frontend/dist
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# v0 leftovers and docs are not part of the runtime image
+app.py
+static
+downloads
+*.md
+docker-compose.yml
+render.yaml

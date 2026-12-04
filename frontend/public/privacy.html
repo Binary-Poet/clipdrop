@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#101014" />
+    <meta
+      name="description"
+      content="ClipDrop 隐私政策：无需注册账号，不收集不必要的个人信息，不长期保存视频链接。"
+    />
+    <title>隐私政策 · ClipDrop</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #101014;
+        color: #f7f7fa;
+        font-family:
+          'DM Sans',
+          'Noto Sans SC',
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          'Helvetica Neue',
+          Arial,
+          sans-serif;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 1.5rem max(1.25rem, env(safe-area-inset-left))
+          max(3rem, env(safe-area-inset-bottom));
+      }
+      a {
+        color: #b9f36b;
+      }
+      .back {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        color: #92929e;
+        text-decoration: none;
+      }
+      .back:hover {
+        color: #f7f7fa;
+      }
+      h1 {
+        margin: 1rem 0 0.25rem;
+        font-size: 1.75rem;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+      }
+      h2 {
+        margin: 2rem 0 0.5rem;
+        font-size: 1.05rem;
+      }
+      p {
+        margin: 0.5rem 0;
+      }
+      ul {
+        margin: 0.5rem 0;
+        padding-left: 1.25rem;
+      }
+      .muted {
+        color: #92929e;
+        font-size: 0.875rem;
+      }
+      hr {
+        margin: 2rem 0;
+        border: 0;
+        border-top: 1px solid #303039;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back" href="/">← 返回 ClipDrop</a>
+      <h1>隐私政策</h1>
+      <p class="muted">ClipDrop · Personal Utility · 版本 1.0</p>
+
+      <h2>1. 不需要账号</h2>
+      <p>
+        ClipDrop 不提供注册、登录或账号体系。使用本工具不需要创建账号，也不需要提供姓名、邮箱、手机号等身份信息。
+      </p>
+
+      <h2>2. 不收集不必要的个人信息</h2>
+      <p>我们只处理完成一次解析与下载所必需的数据：</p>
+      <ul>
+        <li>你主动提交的 TikTok 视频链接；</li>
+        <li>
+          为限制滥用而使用的请求来源 IP，仅用于限流与并发控制的短期内存计数，不写入长期存储；
+        </li>
+        <li>服务端排障日志，仅记录错误码、异常类型与去掉查询参数的地址，不记录任何凭据。</li>
+      </ul>
+      <p>我们不嵌入第三方分析、广告或追踪脚本。</p>
+
+      <h2>3. 视频链接不会被长期保存</h2>
+      <p>
+        你提交的链接只用于当次解析。解析结果在服务端内存中短暂保留（约 10 分钟），用于随后创建下载任务，到期即失效；
+        它不会写入数据库，也不会被用来建立长期的用户画像或下载历史。
+      </p>
+
+      <h2>4. 临时文件会被删除</h2>
+      <p>
+        下载任务生成的文件只存放在服务器的临时目录中。下载完成、任务过期、任务失败、任务被取消或服务进程退出时，
+        对应的临时文件都会被删除；超过保留时间的任务同样会被清理。
+      </p>
+
+      <h2>5. 只解析公开可访问的内容</h2>
+      <p>
+        ClipDrop 只处理无需登录即可公开访问的视频。我们不要求、不接收也不使用任何账号凭据或浏览器 Cookie，
+        不绕过私密内容、登录限制、DRM 或任何形式的访问控制。无法公开访问的内容会被直接拒绝，并如实告知原因。
+      </p>
+
+      <h2>6. 浏览器端</h2>
+      <p>
+        本应用是渐进式 Web 应用。Service Worker 只缓存静态资源（页面外壳、脚本、样式、图标），
+        不会缓存 API 响应，也不会缓存任何视频内容。视频文件只会保存到你主动选择下载的位置。
+      </p>
+
+      <h2>7. 水印状态如实显示</h2>
+      <p>
+        我们不承诺去除水印，也不保证输出文件不含平台水印。页面上只会如实显示「水印状态未知」或「含水印」，
+        实际结果取决于可访问的源流。
+      </p>
+
+      <h2>8. 你的责任</h2>
+      <p>
+        请仅下载你拥有或获准保存的内容，并自行确保使用行为符合版权法以及 TikTok 的服务条款。
+        因下载、保存或传播内容产生的法律责任由使用者自行承担。
+      </p>
+
+      <h2>9. 变更</h2>
+      <p>本政策随版本更新。发生实质变化时，本页会同步修订并更新版本号。</p>
+
+      <hr />
+      <div class="links">
+        <a href="/">首页</a>
+        <a href="/terms.html">使用条款</a>
+      </div>
+    </main>
+  </body>
+</html>

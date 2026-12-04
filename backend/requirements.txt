@@ -1,0 +1,34 @@
+# ClipDrop backend runtime dependencies (exact pins).
+#
+# yt-dlp is the parser. TikTok changes its page and API frequently, and an
+# outdated yt-dlp surfaces as PARSE_FAILED, so upgrade it deliberately:
+#   1. bump the pin below in a dedicated commit;
+#   2. run the backend tests: python -m pytest tests -q
+#   3. re-check the yt-dlp facts this backend depends on:
+#        - yt_dlp.extractor.tiktok.TikTokIE._VALID_URL still matches only
+#          www.tiktok.com / www.tiktokv.com video URLs (we normalise before it);
+#        - yt_dlp.YoutubeDL.build_request_director(handlers, preferences=None)
+#          still exists (GuardedYoutubeDL overrides it);
+#        - yt_dlp.networking.common.RequestDirector.send(request) still receives
+#          a Request exposing .url (GuardedRequestDirector validates it);
+#        - format fields are still format_note / preference / vcodec / acodec /
+#          source_preference / height / tbr / filesize;
+#   4. re-run one real inspect against a public video before deploying.
+fastapi==0.165.1
+uvicorn==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+httpx==0.29.0
+yt-dlp==2026.11.23
+
+# Required for yt-dlp impersonation. TikTok resets connections that do not carry
+# a browser-like TLS/HTTP2 fingerprint, so yt-dlp's built-in Urllib handler fails
+# with WinError 10054/10060 while the CurlCFFI handler succeeds. Verified on
+# 2026-12-04: without this package every extraction attempt against a public
+# TikTok video page failed; with it, extraction returns the full format list.
+# Removing it breaks parsing, it is not an optional extra.
+curl_cffi==0.17.0
+
+# Test-only dependencies (not installed into the runtime image):
+#   pytest==9.2.0
+#   pytest-asyncio==1.5.0
